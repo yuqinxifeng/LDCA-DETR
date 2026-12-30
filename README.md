@@ -4,7 +4,7 @@ PyTorch implementation of LDCA-DETR for large coal block detection on scraper co
 
 ## Dataset
 
-[DsLMF+](https://doi.org/10.6084/m9.figshare.22654945.v1) · [LDCA-DETR split (Quark Drive)](https://pan.quark.cn/s/a8451f07fb4d?pwd=aex4) (code: `aex4`) · [Sinatra coal v1](https://universe.roboflow.com/sinatra/coal-y3fzj-javxe/dataset/1)
+[DsLMF+](https://doi.org/10.6084/m9.figshare.22654945.v1) · [LDCA-DETR split v1.0](https://github.com/yuqinxifeng/LDCA-DETR/releases/tag/dataset-v1.0) · [Quark Drive mirror](https://pan.quark.cn/s/a8451f07fb4d?pwd=aex4) (code: `aex4`) · [Sinatra coal v1](https://universe.roboflow.com/sinatra/coal-y3fzj-javxe/dataset/1)
 
 Extract `DsLMF-Large-Coal.zip` in the project directory. The default configuration uses the curated DsLMF+ split (13,152 train, 1,707 validation and 2,886 test images). The COCO category ID for `large_coal` is 0.
 
