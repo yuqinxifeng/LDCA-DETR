@@ -1,0 +1,66 @@
+{
+  "train_dataloader": {
+    "type": "DataLoader",
+    "dataset": {
+      "type": "CocoDetection",
+      "return_masks": false,
+      "transforms": {
+        "type": "Compose",
+        "ops": [
+          {
+            "type": "SanitizeBoundingBoxes",
+            "min_size": 1
+          },
+          {
+            "type": "RandomHorizontalFlip"
+          },
+          {
+            "type": "Resize",
+            "size": [
+              640,
+              640
+            ]
+          },
+          {
+            "type": "SanitizeBoundingBoxes",
+            "min_size": 1
+          },
+          {
+            "type": "ConvertPILImage",
+            "dtype": "float32",
+            "scale": true
+          },
+          {
+            "type": "ConvertBoxes",
+            "fmt": "cxcywh",
+            "normalize": true
+          }
+        ]
+      }
+    },
+    "shuffle": true,
+    "num_workers": 4,
+    "drop_last": true,
+    "collate_fn": {
+      "type": "BatchImageCollateFunction",
+      "mixup_prob": 0.25,
+      "mixup_epochs": [
+        0,
+        1
+      ]
+    },
+    "total_batch_size": 2
+  },
+  "ema": {
+    "type": "ModelEMA",
+    "decay": 0.9999,
+    "warmups": 100
+  },
+  "epoches": 1,
+  "lr_gamma": 1.0,
+  "warmup_iter": 0,
+  "flat_epoch": 0,
+  "no_aug_epoch": 0,
+  "seed": 42,
+  "lr": 0.0001
+}
